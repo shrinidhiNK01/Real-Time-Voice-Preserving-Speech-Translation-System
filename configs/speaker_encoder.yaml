@@ -1,0 +1,22 @@
+seed: 42
+
+data:
+  train_csv: data/metadata/speaker_train.csv
+  test_csv: data/metadata/speaker_test.csv
+  sample_rate: 16000
+  n_mels: 80
+  clip_seconds: 2.0
+
+model:
+  hidden_size: 256
+  embedding_size: 256
+  num_layers: 3
+  dropout: 0.2
+
+training:
+  batch_size: 16
+  learning_rate: 0.0003
+  weight_decay: 0.00001
+  epochs: 40
+  checkpoint_dir: checkpoints/speaker_encoder
+  log_dir: outputs/tensorboard/speaker_encoder

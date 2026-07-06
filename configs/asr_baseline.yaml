@@ -1,0 +1,23 @@
+seed: 42
+
+data:
+  train_csv: data/metadata/ciil_kannada_train.csv
+  val_csv: data/metadata/ciil_kannada_val.csv
+  tokenizer_path: configs/kannada_char_tokenizer.json
+
+model:
+  n_mels: 80
+  hidden_size: 256
+  num_lstm_layers: 3
+  dropout: 0.2
+
+training:
+  batch_size: 8
+  learning_rate: 0.0003
+  weight_decay: 0.0
+  epochs: 30
+  num_workers: 0
+  checkpoint_dir: checkpoints/asr_kannada_baseline
+  log_dir: outputs/tensorboard/asr_kannada_baseline
+  resume_checkpoint: null
+  early_stopping_patience: 10

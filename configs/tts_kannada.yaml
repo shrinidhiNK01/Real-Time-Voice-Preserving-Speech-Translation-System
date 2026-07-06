@@ -1,0 +1,26 @@
+seed: 42
+
+data:
+  train_csv: data/metadata/tts_kannada_train.csv
+  val_csv: data/metadata/tts_kannada_val.csv
+  tokenizer_path: configs/kannada_tts_tokenizer.json
+  sample_rate: 22050
+  n_mels: 80
+
+model:
+  d_model: 256
+  nhead: 4
+  num_encoder_layers: 4
+  num_decoder_layers: 4
+  dim_feedforward: 1024
+  speaker_embedding_size: 64
+  dropout: 0.1
+
+training:
+  batch_size: 8
+  learning_rate: 0.0003
+  weight_decay: 0.00001
+  epochs: 200
+  num_workers: 0
+  checkpoint_dir: checkpoints/tts_kannada
+  log_dir: outputs/tensorboard/tts_kannada
