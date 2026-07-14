@@ -1,0 +1,4 @@
+processed_audio_path,transcript,speaker_id
+data\processed_tts_22050\speaker_02_0006.wav,ನಾವು ಕಲಿಯುತ್ತಿದ್ದೇವೆ,speaker_02
+data\processed_tts_22050\speaker_03_0030.wav,ನಮಸ್ಕಾರ,speaker_03
+data\processed_tts_22050\speaker_01_0018.wav,ನಮಸ್ಕಾರ,speaker_01

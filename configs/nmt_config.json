@@ -1,0 +1,11 @@
+{
+  "model": "Helsinki-NLP/opus-mt-mul-en",
+  "source_lang": "kn",
+  "target_lang": "en",
+  "batch_size": 16,
+  "learning_rate": 2e-5,
+  "epochs": 5,
+  "max_length": 128,
+  "save_dir": "checkpoints/nmt",
+  "log_dir": "logs/nmt"
+}

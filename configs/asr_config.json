@@ -1,0 +1,12 @@
+{
+  "model": "openai/whisper-small",
+  "language": "kn",
+  "batch_size": 8,
+  "learning_rate": 1e-5,
+  "epochs": 10,
+  "max_duration_s": 30.0,
+  "sample_rate": 16000,
+  "fp16": true,
+  "save_dir": "checkpoints/asr",
+  "log_dir": "logs/asr"
+}

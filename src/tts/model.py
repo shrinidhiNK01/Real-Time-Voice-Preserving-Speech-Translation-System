@@ -162,7 +162,7 @@ class SpeakerConditionedTTS(nn.Module):
 
         self.mel_projection = nn.Linear(d_model, n_mels)
 
-    def forward(self, text_ids, speaker_ids, durations=None):
+    def forward(self, text_ids, speaker_ids=None, durations=None, speaker_embedding=None):
         """
         text_ids:    [batch, text_len]
         speaker_ids: [batch]
@@ -176,8 +176,13 @@ class SpeakerConditionedTTS(nn.Module):
         text_emb = self.text_embedding(text_ids) * math.sqrt(self.d_model)
         text_emb = self.position(text_emb)
 
-        speaker_emb = self.speaker_embedding(speaker_ids)
-        speaker_emb = self.speaker_projection(speaker_emb)
+        if speaker_embedding is not None:
+            # Zero-shot voice cloning case: embedding comes from SpeakerEncoder
+            speaker_emb = self.speaker_projection(speaker_embedding)
+        else:
+            # Multi-speaker case: embedding comes from internal lookup
+            speaker_emb = self.speaker_embedding(speaker_ids)
+            speaker_emb = self.speaker_projection(speaker_emb)
         # Broadcast speaker embedding across text sequence
         text_emb = text_emb + speaker_emb.unsqueeze(1)
 

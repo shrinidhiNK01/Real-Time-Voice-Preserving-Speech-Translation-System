@@ -15,7 +15,7 @@ training:
   batch_size: 8
   learning_rate: 0.0003
   weight_decay: 0.0
-  epochs: 30
+  epochs: 2
   num_workers: 0
   checkpoint_dir: checkpoints/asr_kannada_baseline
   log_dir: outputs/tensorboard/asr_kannada_baseline

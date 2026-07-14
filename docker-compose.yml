@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: livekit
+    environment:
+      - "LIVEKIT_KEYS=devkey: devsecret_livekit_super_secret_key_123"
+    ports:
+      - "7880:7880"   # HTTP API & WS
+      - "7881:7881"   # RTC (WebRTC)
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: backend
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - redis
+      - livekit
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_LIVEKIT_URL=ws://livekit:7880
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  cpp_gateway:
+    build:
+      context: ./cpp_gateway
+      dockerfile: Dockerfile
+    container_name: cpp_gateway
+    depends_on:
+      - backend
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    restart: unless-stopped

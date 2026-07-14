@@ -1,0 +1,11 @@
+{
+  "model": "tts_vits_multilingual",
+  "languages": ["kn", "en", "hi", "ta", "te"],
+  "speaker_embedding_dim": 192,
+  "batch_size": 16,
+  "learning_rate": 2e-4,
+  "epochs": 100,
+  "sample_rate": 22050,
+  "save_dir": "checkpoints/tts",
+  "log_dir": "logs/tts"
+}

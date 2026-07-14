@@ -55,3 +55,24 @@ class SpeakerService:
         embedding, _ = self.model(mel, lengths)
 
         return embedding.cpu()
+
+    @torch.no_grad()
+    def extract_embedding_from_array(self, waveform_array, sample_rate: int = 16000) -> torch.Tensor:
+        """Extract speaker embedding from a raw audio array (1D float32 PCM)."""
+        waveform = torch.from_numpy(waveform_array).float().unsqueeze(0)
+        waveform, sample_rate = standardize_audio(waveform, sample_rate)
+
+        mel = create_mel_spectrogram(
+            waveform,
+            sample_rate=sample_rate,
+            n_mels=self.config["data"]["n_mels"],
+        )
+
+        mel = mel.squeeze(0).transpose(0, 1).unsqueeze(0)
+        mel = mel.to(self.device)
+
+        lengths = torch.tensor([mel.shape[1]], device=self.device)
+
+        embedding, _ = self.model(mel, lengths)
+
+        return embedding.cpu()
